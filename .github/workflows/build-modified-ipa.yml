@@ -31,6 +31,9 @@ jobs:
           sudo mkdir -p /Users/Shared
           ditto "$GITHUB_WORKSPACE" /Users/Shared/telegram-ios
 
+      - name: Report build source
+        run: echo "Building ref $GITHUB_REF at $GITHUB_SHA"
+
       - name: Build unsigned device IPA
         working-directory: /Users/Shared/telegram-ios
         run: |
