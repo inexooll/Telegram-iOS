@@ -385,56 +385,10 @@ final class ChatManagingBotTitlePanelNode: ChatTitleAccessoryPanelNode {
     }
     
     override func updateLayout(width: CGFloat, leftInset: CGFloat, rightInset: CGFloat, transition: ContainedViewLayoutTransition, interfaceState: ChatPresentationInterfaceState) -> LayoutResult {
-        self.chatLocation = interfaceState.chatLocation
-        self.managingBot = interfaceState.contactStatus?.managingBot
-        
-        if interfaceState.theme !== self.theme {
-            self.theme = interfaceState.theme
-            
-            self.separatorNode.backgroundColor = interfaceState.theme.rootController.navigationBar.separatorColor
-        }
-
-        transition.updateFrame(node: self.separatorNode, frame: CGRect(origin: CGPoint(x: 0.0, y: 0.0), size: CGSize(width: width, height: UIScreenPixel)))
-
-        if let managingBot = interfaceState.contactStatus?.managingBot {
-            let contentSize = self.content.update(
-                transition: ComponentTransition(transition),
-                component: AnyComponent(ChatManagingBotTitlePanelComponent(
-                    context: self.context,
-                    theme: interfaceState.theme,
-                    strings: interfaceState.strings,
-                    insets: UIEdgeInsets(top: 0.0, left: leftInset, bottom: 0.0, right: rightInset),
-                    peer: managingBot.bot,
-                    managesChat: managingBot.canReply || managingBot.isPaused,
-                    isPaused: managingBot.isPaused,
-                    toggleIsPaused: { [weak self] in
-                        guard let self else {
-                            return
-                        }
-                        self.toggleIsPaused()
-                    },
-                    openSettings: { [weak self] sourceView in
-                        guard let self else {
-                            return
-                        }
-                        self.openSettingsMenu(sourceView: sourceView)
-                    }
-                )),
-                environment: {},
-                containerSize: CGSize(width: width, height: 1000.0)
-            )
-            if let contentView = self.content.view {
-                if contentView.superview == nil {
-                    self.view.addSubview(contentView)
-                }
-                transition.updateFrame(view: contentView, frame: CGRect(origin: CGPoint(), size: contentSize))
-            }
-
-            return LayoutResult(backgroundHeight: contentSize.height, insetHeight: contentSize.height, hitTestSlop: 0.0)
-        } else {
-            return LayoutResult(backgroundHeight: 0.0, insetHeight: 0.0, hitTestSlop: 0.0)
-        }
-        
+        // Hide the managing-bot title panel completely, including its layout inset.
+        self.separatorNode.isHidden = true
+        self.content.view?.isHidden = true
+        return LayoutResult(backgroundHeight: 0.0, insetHeight: 0.0, hitTestSlop: 0.0)
     }
 }
 
